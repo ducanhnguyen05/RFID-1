@@ -1,0 +1,407 @@
+:root {
+  --background-color: rgb(79, 114, 228);
+  --text-color: rgba(255, 255, 255, 1);
+  --text-color-dim: rgba(255, 255, 255, 0.64);
+  --separator-line-color: rgba(19, 46, 114, 0.48);
+  --btn-background-color: rgb(11, 42, 77);
+  --btn-border-color: rgb(19, 41, 114);
+  --btn-box-shadow: rgba(19, 44, 114, 0.8);
+  --btn-box-shadow-dim: rgba(19, 35, 114, 0.5);
+  --form-background-color: rgba(9, 6, 47, 1);
+  --form-border-color: rgba(19, 60, 114, 0.46);
+  --form-placeholder-color: rgba(255, 255, 255, 0.26);
+  --label-background-color: rgba(243, 244, 246, 0.95);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base */
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  border-bottom: 2px solid var(--separator-line-color);
+}
+header h1 {
+  font-size: 1.5rem;
+  color: var(--text-color);
+}
+header select {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background-color: var(--form-background-color);
+  color: var(--text-color);
+  border: 1px solid var(--form-border-color);
+}
+
+/* Layout */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px 10px;
+  margin-top: -10px;
+}
+
+/* Form Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 300px;
+}
+
+/* Form */
+form {
+  background-color: var(--form-background-color);
+  border: 3px solid var(--form-border-color);
+  padding: 12px 10px 18px;
+  border-radius: 30px;
+  box-shadow: 0 0 30px var(--btn-box-shadow-dim);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+form h2 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+form input[type="text"],
+form input[type="date"],
+form input[type="file"] {
+  width: 80%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 3px solid var(--btn-border-color);
+  background-color: var(--btn-background-color);
+  color: var(--text-color);
+  text-align: center;
+}
+form input::placeholder {
+  color: var(--form-placeholder-color);
+}
+form button {
+  margin-top: 14px;
+  padding: 10px 20px;
+  background-color: var(--btn-background-color);
+  border: 3px solid var(--btn-border-color);
+  border-radius: 15px;
+  color: var(--text-color);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--btn-box-shadow);
+  transition: 0.3s all ease;
+}
+form button:hover {
+  background-color: var(--btn-border-color);
+  color: var(--text-color-dim);
+}
+
+/* Item Image Preview */
+.form-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 300px;
+  height: 300px;
+  background-color: var(--form-background-color);
+  border: 3px solid var(--form-border-color);
+  border-radius: 30px;
+  overflow: hidden;
+}
+.item-preview,
+.logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Logo Selection */
+.logo-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.logo-selection label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.logo-selection img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 2px;
+}
+
+/* Label Preview */
+.label-preview {
+  background-color: var(--label-background-color);
+  border-radius: 5px;
+/*   padding: 1mm;
+  width: 78mm;
+  height: 33mm; */
+  padding: 0.5mm;   /* keep a tiny safety margin */
+  width: 82mm;
+  height: 38mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  align-items: flex-start;
+  font-size: 10px;
+  box-shadow: none;
+  position: relative;
+  color: black;
+}
+.label-preview .item-name {
+  font-weight: bold;
+  font-size: 22px;
+  margin: 0 0 2mm 0;
+  line-height: 1;
+}
+.label-preview p {
+  margin: 0;
+  line-height: 1;
+  color: black;
+}
+.label-preview img.logo {
+  width: 14mm;
+  height: 14mm;
+  object-fit: contain;
+  position: absolute;
+  top: 1mm;
+  right: 2mm;
+}
+
+/* Barcode */
+svg#barcodeSVG {
+  display: block;
+  width: 40mm;
+  height: 6mm;
+  margin: 0;
+}
+
+/* Rows */
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  gap: 40px;
+  color: black;
+}
+.date-row span {
+  white-space: nowrap;
+}
+.storage-row span {
+  font-size: 10px;
+  white-space: nowrap;
+  color: black;
+}
+
+/* Label Actions */
+.label-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 5px;
+  flex: 0 0 320px;
+  max-width: 320px;
+}
+.label-actions button {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  background-color: var(--btn-background-color);
+  border: 2px solid var(--btn-border-color);
+  border-radius: 12px;
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--btn-box-shadow);
+  transition: 0.2s ease;
+}
+.label-actions button:hover {
+  background-color: var(--btn-border-color);
+  color: var(--text-color-dim);
+}
+#printStatus {
+  flex: 0 0 100%;
+  min-height: 22px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  width: 100%;
+}
+#printStatus.success {
+  color: #28a745;
+}
+#printStatus.error {
+  color: #dc3545;
+}
+
+/* Banner look */
+#printStatus.banner {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--form-border-color);
+  background: rgba(9, 6, 47, 0.55);
+  white-space: normal;          /* allow wrapping */
+  line-height: 1.2;
+  min-height: 0;
+}
+
+/* Extra banner colors */
+#printStatus.info    { color: #9fd3ff; }
+#printStatus.warning { color: #ffdd57; }
+
+/* Disabled buttons should look disabled */
+.label-actions button:disabled,
+#saveToDatabase:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* Custom File Button */
+.custom-file-button {
+  font-size: 12px;
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #727171;
+  border: 1px solid #ccc;
+  color: black;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.custom-file-button:hover {
+  background-color: #ddd;
+}
+
+/* RFID Status Box */
+.rfid-status-container {
+  background-color: var(--form-background-color);
+  border: 3px solid var(--form-border-color);
+  border-radius: 20px;
+  padding: 15px 25px;
+  margin-top: 5px !important;
+  margin-bottom: 5px !important;
+  align-self: flex-start;
+  max-width: 300px;
+  text-align: left;
+  font-size: 14px;
+  box-shadow: 0 0 20px var(--btn-box-shadow-dim);
+}
+.rfid-status-container h2 {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 15px;
+}
+#rfidStatusBox code {
+  color: #9fd3ff;
+}
+.epc-value {
+  color: #00ffcc;
+  font-weight: bold;
+  word-break: break-all;
+}
+#epcTimestamp {
+  color: var(--text-color-dim);
+  font-size: 12px;
+}
+
+/* Barcode Input */
+#rfidStatusBox label[for="barcodeInput"] {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--text-color);
+  font-size: 14px;
+}
+#barcodeInput {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 2px solid var(--btn-border-color);
+  background-color: var(--btn-background-color);
+  color: var(--text-color);
+  font-size: 14px;
+  text-align: center;
+  transition: 0.3s;
+}
+#barcodeInput::placeholder {
+  color: var(--form-placeholder-color);
+}
+#barcodeInput:focus {
+  outline: none;
+  border-color: var(--text-color);
+  box-shadow: 0 0 10px var(--btn-box-shadow-dim);
+}
+
+/* Save Button */
+#saveToDatabase {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background-color: var(--btn-background-color);
+  border: 3px solid var(--btn-border-color);
+  border-radius: 15px;
+  color: var(--text-color);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--btn-box-shadow);
+  transition: 0.3s all ease;
+}
+#saveToDatabase:hover {
+  background-color: var(--btn-border-color);
+  color: var(--text-color-dim);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  border-top: 2px solid var(--separator-line-color);
+  color: var(--text-color-dim);
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+/* Print mode */
+@media print {
+  body {
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

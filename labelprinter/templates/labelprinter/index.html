@@ -1,0 +1,150 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RFID Label System</title>
+  <link rel="stylesheet" href="{% static 'labelprinter/css/styles.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1 data-i18n="heading">RFID System</h1>
+    <select id="languageSelect">
+      <option value="en">English</option>
+      <option value="fi">Suomi</option>
+    </select>
+  </header>
+
+  <main>
+    <div class="container">
+      <form id="rfidForm" action="/submit-form-endpoint" method="POST" enctype="multipart/form-data">
+        <h2 data-i18n="itemRegistration">Item Registration</h2>
+
+        <input type="text" id="itemName" data-i18n="itemName" placeholder="Item Name">
+        <input type="text" id="project" data-i18n="projectName" placeholder="Project Name">
+        <input type="text" id="responsible" data-i18n="responsiblePerson" placeholder="Responsible Person">
+        <input type="text" id="organization" data-i18n="organization" placeholder="Organization">
+        <input type="text" id="storage" data-i18n="storageLocation" placeholder="Storage Location">
+
+        <!-- Date Fields -->
+        <label for="checkbyDate" data-i18n="checkbyDate">Checkby Date</label>
+        <input type="date" id="checkbyDate" placeholder="Select Checkby Date">
+
+        <!-- File Uploads -->
+        <label id="itemImageLabel" class="custom-file-button" for="itemImage" data-i18n="itemImage">Upload Item Image</label>
+        <input type="file" id="itemImage" accept="image/*" style="display:none;">
+
+        <!-- Logo Section -->
+        <div class="logo-selection">
+          <p data-i18n="logoImage">Upload Logo (Top Right)</p>
+
+          <label>
+            <input type="radio" name="logoChoice" value="{% static 'labelprinter/images/roboai.png' %}">
+            <img src="{% static 'labelprinter/images/roboai.png' %}" width="50" alt="RoboAI">
+          </label>
+          <label>
+            <input type="radio" name="logoChoice" value="{% static 'labelprinter/images/eu.png' %}">
+            <img src="{% static 'labelprinter/images/eu.png' %}" width="50" alt="EU">
+          </label>
+          <label>
+            <input type="radio" name="logoChoice" value="{% static 'labelprinter/images/samk.png' %}">
+            <img src="{% static 'labelprinter/images/samk.png' %}" width="50" alt="SAMK">
+          </label>
+
+          <!-- Custom upload -->
+          <label id="customLogoLabel" class="custom-file-button" for="logoImage" data-i18n="customLogoUpload">Upload Custom Logo</label>
+          <input type="file" id="logoImage" accept="image/*" style="display:none;">
+        </div>
+
+        <button type="submit" data-i18n="submitPrint">Submit & Print Label</button>
+      </form>
+    </div>
+
+    <!-- Item Image Preview -->
+    <div class="form-image-container">
+      <img id="itemPreview" class="item-preview" src="" alt="" style="display:none;">
+    </div>
+
+    <!-- Label Preview -->
+    <div class="label-preview" id="labelPreview">
+      <img id="labelLogo" src="" alt="" class="logo" style="display:none;">
+      <p id="lblItemName" class="item-name"></p>
+      <p><span data-i18n="project">Project:</span> <span id="lblProject"></span></p>
+      <p><span data-i18n="person">Person:</span> <span id="lblResponsible"></span></p>
+      <p><span data-i18n="organization">Organization:</span> <span id="lblOrganization"></span></p>
+
+      <div class="storage-row">
+        <span><span data-i18n="storage">Storage:</span> <span id="lblStorage"></span></span>
+      </div>
+
+      <div class="date-row">
+        <span><span data-i18n="printed">Printed:</span> <span id="lblPrinted"></span></span>
+        <span><span data-i18n="checkby">Checkby:</span> <span id="lblCheckby"></span></span>
+      </div>
+
+      <div class="barcode-row">
+        <svg id="barcodeSVG"></svg>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <!-- <div class="label-actions">
+      <button id="printLabel" data-i18n="printLabel">Print Label</button>
+      <button id="downloadLabel" data-i18n="downloadLabel">Download Label</button>
+      <p id="printStatus" data-status=""></p>
+    </div> -->
+    <div class="label-actions">
+      <button id="printLabel" data-i18n="printLabel">Print Label</button>
+      <button id="downloadLabel" data-i18n="downloadLabel">Download Label</button>
+
+      <!-- NEW: Cancel current print/scan job -->
+      <button id="cancelJob" data-i18n="cancelJob" style="display:none;">Cancel job</button>
+
+      <!-- Banner/status line -->
+      <p id="printStatus" class="banner" data-status=""></p>
+    </div>
+
+
+    <!-- RFID Tag Info Section -->
+    <section class="rfid-status-container">
+      <h2 id="rfidStatusBoxTitle" data-i18n="rfidTagInfo">RFID Tag Info</h2>
+      <div id="rfidStatusBox" class="waiting-off">
+        <p><strong data-i18n="lastEPC">Last EPC:</strong> <span id="latestEPC">No tag detected</span></p>
+        <p><strong data-i18n="lastUpdated">Last Updated:</strong> <span id="lastUpdated">—</span></p>
+        <p id="epcCaptureMsg" style="display:none"></p>
+
+        <!-- Barcode input inside RFID info -->
+        <label for="barcodeInput" data-i18n="barcodeNumber">Generated Barcode Number</label>
+        <input type="text" id="barcodeInput" placeholder="Generated automatically" readonly>
+
+        <button id="saveToDatabase" data-i18n="saveToDatabase">Save to Database</button>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <p data-i18n="footerText">© 2025 RoboAI Academy - RFID Tracking System</p>
+  </footer>
+
+  <!-- Pass the next free barcode from Django to JavaScript -->
+   <script>
+    window.initialSerialNumber = "{{ next_barcode|default:1000 }}";
+  </script>
+  <script src="{% static 'labelprinter/js/script.js' %}"></script>
+</body>
+</html> 
+
+
+<!--    <footer>
+    <p data-i18n="footerText">© 2025 RoboAI Academy - RFID Tracking System</p>
+  </footer>
+
+  <script src="{% static 'labelprinter/js/script.js' %}"></script>
+</body>
+</html>  -->

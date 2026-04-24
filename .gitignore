@@ -1,0 +1,15 @@
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment
+.env
+venv/
+rfidenv/
+
+# Frontend
+node_modules/
+dist/
+build/
